@@ -41,7 +41,7 @@ class ProfileInputWidget extends GetView<UpdateProfileController> {
           ),
           Sizes.height.betweenInputBox,
           CountryDropDown(
-            label: Strings.Country,
+            label: Strings.countryOfResidence.tr,
             itemsList: controller.countryList,
             selectMethod: controller.countrySelectMethod,
             onChanged: (v) {
@@ -49,6 +49,15 @@ class ProfileInputWidget extends GetView<UpdateProfileController> {
               controller.mobileCode.value = v.mobileCode;
               LocalStorage.save(userCountryCode: v.mobileCode);
               print(controller.mobileCode);
+            },
+          ),
+          Sizes.height.betweenInputBox,
+          CountryDropDown<String>(
+            label: Strings.gender.tr,
+            itemsList: [Strings.male.tr, Strings.female.tr],
+            selectMethod: controller.genderSelectMethod,
+            onChanged: (v) {
+              controller.gender.value = v == Strings.male.tr ? 'male' : 'female';
             },
           ),
           Sizes.height.betweenInputBox,

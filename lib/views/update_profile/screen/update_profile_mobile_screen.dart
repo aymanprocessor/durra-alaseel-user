@@ -14,7 +14,7 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
         extendBodyBehindAppBar: true,
         appBar: _buildTransparentAppBar(context),
         bottomNavigationBar: controller.isUpdateLoading
-            ? Loader()
+            ? const Loader()
             : (controller.isLoading ? null : _buttonWidget(context)),
         // Always render the full body so Hero always plays
         body: _bodyWidget(context),
@@ -23,31 +23,45 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
   }
 
   PreferredSizeWidget _buildTransparentAppBar(BuildContext context) {
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      leading: GestureDetector(
-        onTap: () => Navigator.of(context).pop(),
-        child: Container(
-          margin: const EdgeInsets.only(left: CarboSpacing.x4, top: 8, bottom: 8),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.18),
-            borderRadius: CarboRadius.mdAll,
-            border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+      centerTitle: true,
+      leading: Padding(
+        padding: const EdgeInsetsDirectional.only(start: CarboSpacing.x4),
+        child: Center(
+          child: GestureDetector(
+            onTap: () => Navigator.of(context).pop(),
+            child: Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.18),
+                borderRadius: CarboRadius.mdAll,
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.35),
+                  width: 1,
+                ),
+              ),
+              child: Icon(
+                isRtl
+                    ? Icons.arrow_forward_ios_rounded
+                    : Icons.arrow_back_ios_new_rounded,
+                color: Colors.white,
+                size: 16,
+              ),
+            ),
           ),
-          child: const Icon(Icons.arrow_back_ios_new_rounded,
-              color: Colors.white, size: 18),
         ),
       ),
-      actions: [
-        Container(
-          margin: const EdgeInsets.only(right: CarboSpacing.x4, top: 8, bottom: 8),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.18),
-            borderRadius: CarboRadius.mdAll,
-            border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+      actions: const [
+        Padding(
+          padding: EdgeInsetsDirectional.only(end: CarboSpacing.x4),
+          child: Center(
+            child: DeleteButton(),
           ),
-          child: DeleteButton(),
         ),
       ],
     );
@@ -61,13 +75,13 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(
             CarboSpacing.x5,
-            CarboSpacing.x6,
+            _avatarRadius + CarboSpacing.x4,
             CarboSpacing.x5,
             CarboSpacing.x6,
           ),
           sliver: SliverList(
             delegate: SliverChildListDelegate([
-              _sectionLabel('Personal Information'),
+              _sectionLabel(Strings.personalInformation.tr),
               const SizedBox(height: CarboSpacing.x3),
               // Swap form card ↔ skeleton based on loading state
               Obx(() => controller.isLoading
@@ -136,13 +150,13 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
                   ),
                 ),
                 Positioned(
-                  bottom: _avatarRadius + 24,
-                  left: 0,
-                  right: 0,
+                  bottom: _avatarRadius + 22,
+                  left: CarboSpacing.x4,
+                  right: CarboSpacing.x4,
                   child: Column(
                     children: [
                       Text(
-                        Strings.editProfile,
+                        Strings.editProfile.tr,
                         textAlign: TextAlign.center,
                         style: CarboTypography.headlineMedium.copyWith(
                           color: Colors.white,
@@ -151,10 +165,10 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Update your personal information',
+                        Strings.updatePersonalInformation.tr,
                         textAlign: TextAlign.center,
                         style: CarboTypography.bodySmall.copyWith(
-                          color: Colors.white.withOpacity(0.75),
+                          color: Colors.white.withOpacity(0.85),
                         ),
                       ),
                     ],
@@ -176,12 +190,25 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
   }
 
   Widget _sectionLabel(String label) {
-    return Text(
-      label,
-      style: CarboTypography.titleMedium.copyWith(
-        color: CarboColors.textPrimary,
-        fontWeight: FontWeight.w700,
-      ),
+    return Row(
+      children: [
+        Container(
+          width: 4,
+          height: 18,
+          decoration: BoxDecoration(
+            color: CarboColors.primary,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          label,
+          style: CarboTypography.titleMedium.copyWith(
+            color: CarboColors.textPrimary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
     );
   }
 
@@ -192,6 +219,10 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
         color: CarboColors.surface,
         borderRadius: CarboRadius.lgAll,
         boxShadow: CarboShadow.card,
+        border: Border.all(
+          color: CarboColors.borderLight,
+          width: 1,
+        ),
       ),
       child: ProfileInputWidget(),
     );
@@ -199,11 +230,11 @@ class UpdateProfileMobileScreen extends GetView<UpdateProfileController> {
 
   Widget _buttonWidget(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         CarboSpacing.x5,
         CarboSpacing.x3,
         CarboSpacing.x5,
-        CarboSpacing.x5,
+        CarboSpacing.x5 + MediaQuery.of(context).padding.bottom,
       ),
       decoration: BoxDecoration(
         color: CarboColors.surface,
@@ -270,6 +301,10 @@ class _FormSkeletonState extends State<_FormSkeleton>
           color: CarboColors.surface,
           borderRadius: CarboRadius.lgAll,
           boxShadow: CarboShadow.card,
+          border: Border.all(
+            color: CarboColors.borderLight,
+            width: 1,
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,23 +318,23 @@ class _FormSkeletonState extends State<_FormSkeleton>
               ],
             ),
             const SizedBox(height: CarboSpacing.x4),
-            _bar(height: 52),                          // country
+            _bar(height: 52), // country
             const SizedBox(height: CarboSpacing.x4),
-            _bar(height: 52),                          // phone
+            _bar(height: 52), // phone
             const SizedBox(height: CarboSpacing.x4),
             Row(
               children: [
-                Expanded(child: _bar(height: 52)),     // address
+                Expanded(child: _bar(height: 52)), // address
                 const SizedBox(width: CarboSpacing.x3),
-                Expanded(child: _bar(height: 52)),     // city
+                Expanded(child: _bar(height: 52)), // city
               ],
             ),
             const SizedBox(height: CarboSpacing.x4),
             Row(
               children: [
-                Expanded(child: _bar(height: 52)),     // state
+                Expanded(child: _bar(height: 52)), // state
                 const SizedBox(width: CarboSpacing.x3),
-                Expanded(child: _bar(height: 52)),     // zip
+                Expanded(child: _bar(height: 52)), // zip
               ],
             ),
           ],

@@ -146,6 +146,7 @@ class UserInfo {
   String? state;
   String? postalCode;
   String? address;
+  String? gender;
   Kyc kyc;
 
   UserInfo({
@@ -163,6 +164,7 @@ class UserInfo {
     this.state,
     this.postalCode,
     this.address,
+    this.gender,
     required this.kyc,
   });
 
@@ -181,6 +183,7 @@ class UserInfo {
     state: json["state"],
     postalCode: json["postal_code"],
     address: json["address"],
+    gender: json["gender"] ?? '',
     kyc: Kyc.fromJson(json["kyc"]),
   );
 
@@ -199,6 +202,7 @@ class UserInfo {
     "state": state,
     "postal_code": postalCode,
     "address": address,
+    "gender": gender,
     "kyc": kyc.toJson(),
   };
 }

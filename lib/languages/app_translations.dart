@@ -111,6 +111,16 @@ class AppTranslations extends Translations {
     'appLResetPasswordTile': 'Reset Your Password',
     'appLResetPasswordDes': 'Enter your new password below',
     'appLCountry': 'Country',
+    'appLCountryOfResidence': 'Country of Residence',
+    'appLSave': 'Save',
+    'appLTapToAddPhoto': 'Tap to add photo',
+    'appLTapToChange': 'Tap to change',
+    'appLUploaded': 'Uploaded',
+    'appLNotSaved': 'Not saved',
+    'appLClosingInSeconds': 'Payment successful! Closing in @s seconds',
+    'appLGender': 'Gender',
+    'appLMale': 'Male',
+    'appLFemale': 'Female',
     'appLSelectArea': 'Select Area',
     'appLSelectADate': 'Select a Date',
     'appLSelectType': 'Select Type',
@@ -309,6 +319,13 @@ class AppTranslations extends Translations {
     'appLDaysPlural': 'Days',
     'appLDayAccusative': 'Days',
     'appLRefresh': 'Refresh',
+
+    // Profile
+    'appLUpdatePersonalInformation': 'Update your personal information',
+    'appLPersonalInformation': 'Personal Information',
+    'appLUpdatePhoto': 'Update Photo',
+    'appLGallery': 'Gallery',
+    'appLCamera': 'Camera',
   };
 
   static const Map<String, String> _arTranslations = {
@@ -414,6 +431,16 @@ class AppTranslations extends Translations {
     'appLResetPasswordTile': 'أعد تعيين كلمة المرور',
     'appLResetPasswordDes': 'أدخل كلمة المرور الجديدة أدناه',
     'appLCountry': 'الدولة',
+    'appLCountryOfResidence': 'دولة الإقامة',
+    'appLSave': 'حفظ',
+    'appLTapToAddPhoto': 'اضغط لإضافة صورة',
+    'appLTapToChange': 'اضغط للتغيير',
+    'appLUploaded': 'تم الرفع',
+    'appLNotSaved': 'لم يُحفظ',
+    'appLClosingInSeconds': 'تم الدفع بنجاح! سيتم الإغلاق خلال @s ثوانٍ',
+    'appLGender': 'الجنس',
+    'appLMale': 'ذكر',
+    'appLFemale': 'أنثى',
     'appLSelectArea': 'اختر المنطقة',
     'appLSelectADate': 'اختر تاريخاً',
     'appLSelectType': 'اختر النوع',
@@ -595,7 +622,7 @@ class AppTranslations extends Translations {
     // Auth Validation & Errors
     'appLInvalidCredentials': 'البريد الإلكتروني أو كلمة المرور غير صحيح.',
     'appLInvalidEmail': 'أدخل عنوان بريد إلكتروني صحيح',
-    'app<IdPhone': 'أدخل رقم هاتف صحيح',
+    'appLInvalidPhone': 'أدخل رقم هاتف صحيح',
     'appLShortPassword': 'يجب أن تكون كلمة المرور 6 أحرف على الأقل',
 
     'appLCalculating': 'جاري الحساب...',
@@ -609,5 +636,12 @@ class AppTranslations extends Translations {
     'appLDayAccusative': 'يومًا',
 
     'appLRefresh': 'تحديث',
+
+    // Profile
+    'appLUpdatePersonalInformation': 'تحديث معلوماتك وبياناتك الشخصية',
+    'appLPersonalInformation': 'المعلومات الشخصية',
+    'appLUpdatePhoto': 'تعديل الصورة الشخصية',
+    'appLGallery': 'معرض الصور',
+    'appLCamera': 'الكاميرا',
   };
 }

@@ -384,7 +384,7 @@ class _HeroCard extends StatelessWidget {
   void _showTopupDialog(BuildContext context, WalletController ctrl) {
     final amountController = TextEditingController();
     Get.dialog(
-      Dialog(
+      Builder(builder: (dialogContext) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
         child: Padding(
           padding: EdgeInsets.all(24.w),
@@ -448,7 +448,7 @@ class _HeroCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: GestureDetector(
-                      onTap: Get.back,
+                      onTap: () => Navigator.of(dialogContext).pop(),
                       child: Container(
                         height: 48.h,
                         decoration: BoxDecoration(
@@ -470,17 +470,27 @@ class _HeroCard extends StatelessWidget {
                   ),
                   SizedBox(width: 12.w),
                   Expanded(
-                    child: GestureDetector(
+                    child: ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: amountController,
+                      builder: (_, value, child) {
+                        final amount = int.tryParse(value.text.trim());
+                        final isValid = amount != null && amount >= 1 && amount <= 5000;
+                        return IgnorePointer(
+                          ignoring: !isValid,
+                          child: Opacity(opacity: isValid ? 1 : 0.4, child: child),
+                        );
+                      },
+                      child: GestureDetector(
                       onTap: () async {
                         final amount =
                             int.tryParse(amountController.text.trim());
                         if (amount == null || amount < 1 || amount > 5000) return;
-                        Get.back();
+                        Navigator.of(dialogContext).pop();
                         final invoice = await ctrl.recharge(amount);
                         if (invoice != null &&
                             invoice.paymentUrl.isNotEmpty) {
                           Get.toNamed(Routes.walletPaymentWebview,
-                              arguments: {'url': invoice.paymentUrl});
+                              arguments: {'url': invoice.paymentUrl, 'invoiceId': invoice.invoiceId});
                         }
                       },
                       child: Container(
@@ -503,13 +513,14 @@ class _HeroCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                    ),
                   ),
                 ],
               ),
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }

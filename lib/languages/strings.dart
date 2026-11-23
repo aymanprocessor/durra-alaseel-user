@@ -101,6 +101,11 @@ class Strings {
   static const String resetPasswordTile = "appLResetPasswordTile";
   static const String resetPasswordDes = "appLResetPasswordDes";
   static const String Country = "appLCountry";
+  static const String countryOfResidence = "appLCountryOfResidence";
+  static const String closingInSeconds = "appLClosingInSeconds";
+  static const String gender = "appLGender";
+  static const String male = "appLMale";
+  static const String female = "appLFemale";
   static const String selectArea = "appLSelectArea";
   static const String myProfile = "appLMyProfile";
   static const String SelectADate = "appLSelectADate";
@@ -189,6 +194,11 @@ class Strings {
 
   // KYC (Know Your Customer) / Identification
   static const String kycVerification = "appLKycVerification";
+  static const String save = "appLSave";
+  static const String tapToAddPhoto = "appLTapToAddPhoto";
+  static const String tapToChange = "appLTapToChange";
+  static const String uploaded = "appLUploaded";
+  static const String notSaved = "appLNotSaved";
   static const String nationalId = "appLNationalId";
   static const String drivingLicense = "appLDrivingLicense";
   static const String uploadImage = "appLUploadImage";
@@ -315,4 +325,11 @@ class Strings {
   static const String rejectionReason = 'appLRejectionReason';
   static const String cancelReason = 'appLCancelReason';
   static const String cancelled = 'appLCancelled';
+
+  // Profile
+  static const String updatePersonalInformation = 'appLUpdatePersonalInformation';
+  static const String personalInformation = 'appLPersonalInformation';
+  static const String updatePhoto = 'appLUpdatePhoto';
+  static const String gallery = 'appLGallery';
+  static const String camera = 'appLCamera';
 }

@@ -26,6 +26,8 @@ class UpdateProfileController extends GetxController {
   List<Country> countryList = [];
 
   RxString countrySelectMethod = ''.obs;
+  RxString gender = ''.obs;
+  RxString genderSelectMethod = ''.obs;
   RxString userEmail = ''.obs;
   RxString userCountry = Strings.locationNotAbleAble.obs;
   RxString userCity = ''.obs;
@@ -79,6 +81,12 @@ class UpdateProfileController extends GetxController {
     mobileController.text = userInfo.mobile ?? '';
     stateController.text = userInfo.state ?? '';
     countrySelectMethod.value = userInfo.country ?? '';
+    gender.value = userInfo.gender ?? '';
+    genderSelectMethod.value = gender.value == 'male'
+        ? Strings.male.tr
+        : gender.value == 'female'
+            ? Strings.female.tr
+            : '';
     userCity.value = userInfo.city ?? '';
     mobileCode.value = userInfo.mobileCode ?? '';
 
@@ -134,6 +142,7 @@ class UpdateProfileController extends GetxController {
       'postal_code': zipCodeController.text,
       'address': addressController.text,
       'country': countrySelectMethod.value,
+      'gender': gender.value,
     };
 
     return RequestProcess().request<CommonSuccessModel>(

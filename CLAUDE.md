@@ -188,3 +188,35 @@ Use `developer.log()` for complex flow tracing and `log.i()` / `log.e()` from `b
 - Do not add comments unless explicitly asked
 - Do not add extra logic, error handling, or features beyond what was requested
 - always update CLAUDE.md after finish session
+### Update Profile Screen (`lib/views/update_profile/`)
+- Country dropdown label uses `Strings.countryOfResidence` ("Country of Residence" / "دولة الإقامة")
+- Gender dropdown (`CountryDropDown<String>`) under country: `controller.gender` holds API value `male`/`female`, `genderSelectMethod` holds the translated display text; sent as `gender` in update body
+- Backend (`durra-alaseel-web`): `users.gender` column (migration `2026_11_23_000001_add_gender_to_users_table.php`), validated `nullable|in:male,female` and returned in `profileInfo` in `Api/V1/User/ProfileController.php`
+- Local backend now served by WAMP Apache (PHP 8.4, `mod_headers` enabled) via VirtualHost `*:8001` → `durra-alaseel-web/public` in `C:\wamp64\bin\apache\apache2.4.62.1\conf\extra\httpd-vhosts.conf` (backups `*.bak-carbo`). Do NOT run `php artisan serve` on 8001 — it blocks Apache from binding the port. Single-threaded `artisan serve` caused `ClientException: Connection closed while receiving data` on concurrent requests.
+- Backend `public/storage` symlink (git-ignored) must point to local `storage/app/public` — it was a broken link to `/var/www/html/...`, so uploaded profile images saved but returned 404. Fix: delete it and run `php artisan storage:link`.
+- Apache PHP reads `C:\wamp64\bin\php\php8.4.0\phpForApache.ini` (not CLI `php.ini`). It needs `curl.cainfo`/`openssl.cafile` = `C:/php/extras/ssl/cacert.pem`, otherwise Moyasar wallet recharge fails with `cURL error 60: SSL certificate problem`.
+
+### Wallet Payment WebView (`lib/views/wallet/screen/wallet_payment_webview_screen.dart`)
+- Every 2s runs JS on the Moyasar invoice page checking `document.body.innerText` for `'Invoice Paid'` (page doesn't navigate on success)
+- When paid: red bottom banner with `Strings.closingInSeconds` (`@s` param) counts down 10s, then calls `startPollingAfterPayment()` and `Navigator.of(context).pop()`
+- Back button uses `Navigator.of(context).pop()` (was `Get.back()`, which did nothing/crashed)
+
+### Wallet Top-Up Dialog (`_showTopupDialog` in `wallet_screen.dart`)
+- Dialog wrapped in `Builder(dialogContext)`; Cancel and Continue close with `Navigator.of(dialogContext).pop()` (no `Get.back()`)
+- Continue wrapped in `ValueListenableBuilder` on `amountController`: disabled (`IgnorePointer` + 0.4 opacity) unless amount is an int 1–5000
+
+### Wallet Recharge Verify (fallback for Moyasar webhook)
+- Wallet was only credited by Moyasar webhook `/api/webhooks/moyasar`, which can't reach a local backend → paid invoices stayed pending
+- Backend: `POST /api/v1/user/wallet/recharge/{invoiceId}/verify` → `WalletController::verifyRecharge` fetches invoice from Moyasar, if `paid` deposits with same idempotency key `webhook-{invoiceId}` + `lockForUpdate` (no double credit with webhook)
+- App: `ApiConfig.walletRechargeVerifyUrl()`, `WalletController.verifyRecharge(invoiceId)` (direct `http.post` + `bearerHeaderInfo`); webview receives `invoiceId` in arguments and calls it on close/back/auto-close
+- Local Moyasar webhook via Cloudflare quick tunnel: `cloudflared tunnel --url http://localhost:8001` → random `*.trycloudflare.com` URL (changes every restart). Backend `.env` `APP_URL` set to it (backup `.env.bak-tunnel`), then `php artisan config:clear`. Webhook URL `<tunnel>/api/webhooks/moyasar` must be registered in the Moyasar dashboard.
+
+### KYC Screen (`lib/views/kyc/`)
+- `DocumentCard` redesigned with Carbo DS: tappable image preview (`onUpload` now = open picker), empty state "Tap to add photo", "Tap to change" pill, corner icon button (close = clear local, delete = backend), status chip (Uploaded / Not saved), loading overlay. No per-card upload/delete buttons
+- Mobile screen: single bottom Save bar (`bottomNavigationBar`) → `KycController.saveAll()` uploads whichever images are selected; enabled only when `hasPendingChanges`, spinner while `isSaving`
+- `_handleUpload` removed from mobile screen; delete confirm dialog uses `Builder(dialogContext)` + `Navigator.pop` instead of `Get.back()`
+- Strings added: `save`, `tapToAddPhoto`, `tapToChange`, `uploaded`, `notSaved`
+- Tablet screen still uses old `_handleUpload` flow (not changed)
+- KYC images showed "failed to load": backend `IdentificationController` returned hardcoded `public/frontend/user-national-id` paths (404). Now uses `files_asset_path_basename('user-national-id' / 'user-driving-license')` → `storage/frontend/...` (both response blocks)
+- App side of the same bug: `IdentificationModel.fromJson` read `national_id_path_location` / `driving_license_path_location` (keys the API never sends) → fell back to wrong `public/frontend/...`. Now reads `national_id_path` / `driving_license_path` (old keys kept as fallback) and defaults to `storage/frontend/...`
+- `ImagePickerBottomSheet` (kyc): close/gallery/camera now use `Navigator.of(context).pop()` (was `Get.back()`, sheet didn't hide)

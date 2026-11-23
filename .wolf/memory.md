@@ -17,3 +17,43 @@
 | Time | Action | File(s) | Outcome | ~Tokens |
 |------|--------|---------|---------|--------|
 | 00:53 | Verified release AAB 16 KB ELF alignment for arm64-v8a and x86_64; documented local artifact result and Play Console upload requirement | build/app/outputs/bundle/release/app-release.aab, CLAUDE.md, .wolf/cerebrum.md | All inspected 64-bit native libraries pass | ~180 |
+
+## Session: 2026-11-22 01:57
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-11-23 02:34
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 03:21 | Edited lib/views/wallet/screen/wallet_screen.dart | 14→15 lines | ~58 |
+| 03:22 | Session end: 1 writes across 1 files (wallet_screen.dart) | 2 reads | ~62 tok |
+| 03:25 | Session end: 1 writes across 1 files (wallet_screen.dart) | 2 reads | ~62 tok |
+| 03:27 | Session end: 1 writes across 1 files (wallet_screen.dart) | 2 reads | ~62 tok |
+
+## Session: 2026-11-23 03:36
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-11-23 03:39
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+
+## Session: 2026-11-23 04:09
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 04:12 | Created lib/views/kyc/widget/document_card.dart | — | ~1761 |
+| 04:14 | Session end: 1 writes across 1 files (document_card.dart) | 0 reads | ~1887 tok |
+| 04:16 | Session end: 1 writes across 1 files (document_card.dart) | 0 reads | ~1887 tok |
+| 04:16 | Session end: 1 writes across 1 files (document_card.dart) | 0 reads | ~1887 tok |
+| 04:20 | Session end: 1 writes across 1 files (document_card.dart) | 0 reads | ~1887 tok |
+| 04:22 | Session end: 1 writes across 1 files (document_card.dart) | 0 reads | ~1887 tok |
+
+## Session: 2026-11-23 04:25
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|

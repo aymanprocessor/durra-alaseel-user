@@ -1,11 +1,14 @@
 class ApiConfig {
   static const String mainDomain = "https://dora-rent.com";
-  // static const String mainDomain = "https://192.168.1.211";
+  // static const String mainDomain = "http://192.168.1.221:8001";
   static const String baseUrl = "$mainDomain/api/v1";
   static const String languageUrl = "$baseUrl/settings/languages";
 
   static String extensionHistoryUrl(int bookingId) =>
       '$baseUrl/user/car-booking/$bookingId/extensions';
+
+  static String walletRechargeVerifyUrl(String invoiceId) =>
+      '$baseUrl/user/wallet/recharge/$invoiceId/verify';
 }
 
 enum ApiEndpoint {
