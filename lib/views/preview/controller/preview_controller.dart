@@ -145,8 +145,7 @@ class PreviewController extends GetxController {
     final includeDelivery = deliveryPrice > 0;
     bodyParams['include_delivery'] = includeDelivery;
     bodyParams['delivery_price'] = deliveryPrice;
-    bodyParams['insurance_type'] =
-        bookingController.selectedInsuranceType.value;
+    bodyParams['insurance_type'] = BookingController.insuranceType;
 
     // Send pickup_location as nested object (Laravel JSON POST convention)
     // consistent with how bookingProcessAuto/cashBookedProcess send it
@@ -302,7 +301,7 @@ class PreviewController extends GetxController {
       'pickup_time': bookingController.selectedPickupTime.value,
       'credentials': LocalStorage.email,
       'mobile': LocalStorage.number,
-      'message': bookingController.noteController.text,
+      'note_option_ids': bookingController.selectedNoteIds.toList(),
       'payment': selectedMethodText,
       'include_delivery': includeDelivery,
       'delivery_price': deliveryPrice,
@@ -377,13 +376,13 @@ class PreviewController extends GetxController {
       'pickup_time': bookingController.selectedPickupTime.value,
       'credentials': LocalStorage.email,
       'mobile': LocalStorage.number,
-      'message': bookingController.noteController.text,
+      'note_option_ids': bookingController.selectedNoteIds.toList(),
       'payment': selectedMethodText,
       'include_delivery': includeDelivery,
       'delivery_price': deliveryPrice,
       'round_pickup_date': bookingController.selectedRoundDate.value,
       'round_pickup_time': bookingController.selectedRoundTime.value,
-      'insurance_type': bookingController.selectedInsuranceType.value,
+      'insurance_type': BookingController.insuranceType,
       if (tokenValue.isNotEmpty) 'token': tokenValue,
     };
     return RequestProcess().request<CommonSuccessModel>(
@@ -441,13 +440,13 @@ class PreviewController extends GetxController {
       'pickup_time': bookingController.selectedPickupTime.value,
       'credentials': LocalStorage.email,
       'mobile': LocalStorage.number,
-      'message': bookingController.noteController.text,
+      'note_option_ids': bookingController.selectedNoteIds.toList(),
       'payment': 'balance',
       'include_delivery': includeDelivery,
       'delivery_price': deliveryPrice,
       'round_pickup_date': bookingController.selectedRoundDate.value,
       'round_pickup_time': bookingController.selectedRoundTime.value,
-      'insurance_type': bookingController.selectedInsuranceType.value,
+      'insurance_type': BookingController.insuranceType,
       if (tokenValue.isNotEmpty) 'token': tokenValue,
     };
 
@@ -561,7 +560,9 @@ class PreviewController extends GetxController {
       'pickup_time': bookingController.selectedPickupTime.value,
       'credentials': LocalStorage.email,
       'mobile': LocalStorage.number,
-      'message': bookingController.noteController.text,
+      // Sent as a form, where a list needs one field per item.
+      for (final (i, id) in bookingController.selectedNoteIds.indexed)
+        'note_option_ids[$i]': id,
       'payment': selectedMethodText,
       'include_delivery': includeDelivery,
       'delivery_price': deliveryPrice,

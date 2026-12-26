@@ -113,6 +113,7 @@ class AppTranslations extends Translations {
     'appLCountry': 'Country',
     'appLCountryOfResidence': 'Country of Residence',
     'appLSave': 'Save',
+    'appLSearch': 'Search',
     'appLTapToAddPhoto': 'Tap to add photo',
     'appLTapToChange': 'Tap to change',
     'appLUploaded': 'Uploaded',
@@ -204,7 +205,6 @@ class AppTranslations extends Translations {
     // Branch Delivery Status
     'appLBranchDelivery': 'Branch Delivery',
     'appLDeliveryAvailable': 'Available',
-    'appLDeliveryNotAvailable': 'Not Available',
     'appLDeliveryUnknown': 'Unknown',
 
     // KYC
@@ -244,6 +244,7 @@ class AppTranslations extends Translations {
     'appLDeliveryLocation': 'Delivery Location',
     'appLRentalDetails': 'Rental Details',
     'appLAdditionalNotes': 'Additional Notes',
+    'appLPickNotesHint': 'Optional. You can pick more than one.',
     'appLCheckingDelivery': 'Checking delivery availability...',
     'appLWithinDeliveryRange': 'Within delivery range — delivery fee applies',
 
@@ -285,8 +286,9 @@ class AppTranslations extends Translations {
     'appLOfDays': 'of 365 days',
     'appLYesExtend': 'Yes, Extend',
     'appLAmountToCharge': 'Amount to Charge',
-    'appLPickupTimeOutsideWorkingHours':
-        'Pickup time is outside branch working hours',
+    'appLDeliveryInWorkingHours': 'Happy to deliver during working hours',
+    'appLBranchClosedOn':
+        '@day is a day off. Pick another day that suits you',
     'appLBranchWorkingHours': 'Branch Working Hours',
     'appLMyWallet': 'My Wallet',
     'appLAvailableBalance': 'Available Balance',
@@ -298,10 +300,9 @@ class AppTranslations extends Translations {
     'appLMinimumSar': '1 - 5000 SAR',
 
     // Insurance
-    'appLSelectInsuranceType': 'Insurance Type',
-    'appLDailyInsurance': 'Daily Insurance',
-    'appLDeductibleInsurance': 'Deductible Insurance',
-    'appLDeductibleNote': 'Deductible (not charged now)',
+    'appLComprehensiveInsurance': 'Comprehensive Insurance',
+    'appLInsuranceDeductibleNote':
+        'In an accident you pay @amount at most, VAT included. Nothing extra is charged with your booking.',
 
     // Auth Validation & Errors
     'appLInvalidCredentials': 'Invalid email or password. Please try again.',
@@ -311,8 +312,6 @@ class AppTranslations extends Translations {
 
     'appLCalculating': 'Calculating...',
     'appLEnterRentalDetails': 'Enter rental details to see pricing',
-    'appLInCaseOfAccident':
-        'This amount {amount} will be deducted if an accident occurs',
     'appLDays': 'Days',
     'appLDay': 'Day',
     'appLTwoDays': 'Days',
@@ -433,6 +432,7 @@ class AppTranslations extends Translations {
     'appLCountry': 'الدولة',
     'appLCountryOfResidence': 'دولة الإقامة',
     'appLSave': 'حفظ',
+    'appLSearch': 'ابحث عن دولة...',
     'appLTapToAddPhoto': 'اضغط لإضافة صورة',
     'appLTapToChange': 'اضغط للتغيير',
     'appLUploaded': 'تم الرفع',
@@ -523,7 +523,6 @@ class AppTranslations extends Translations {
     // Branch Delivery Status
     'appLBranchDelivery': 'توصيل من الفرع',
     'appLDeliveryAvailable': 'متاح',
-    'appLDeliveryNotAvailable': 'غير متاح',
     'appLDeliveryUnknown': 'غير معروف',
 
     // KYC
@@ -561,6 +560,7 @@ class AppTranslations extends Translations {
     'appLDeliveryLocation': 'موقع التوصيل',
     'appLRentalDetails': 'تفاصيل الإيجار',
     'appLAdditionalNotes': 'ملاحظات إضافية',
+    'appLPickNotesHint': 'اختياري، ويمكنك اختيار أكثر من ملاحظة.',
     'appLCheckingDelivery': 'جاري التحقق من إمكانية التوصيل...',
     'appLWithinDeliveryRange': 'ضمن نطاق التوصيل — تطبق رسوم التوصيل',
 
@@ -602,7 +602,16 @@ class AppTranslations extends Translations {
     'appLOfDays': 'من 365 يوم',
     'appLYesExtend': 'نعم، مدّد',
    'appLAmountToCharge': 'المبلغ المطلوب',
-    'appLPickupTimeOutsideWorkingHours': 'وقت الاستلام خارج ساعات عمل الفرع',
+    'appLDeliveryInWorkingHours': 'يسعدنا توصيل السيارة إليك في أوقات العمل',
+    'appLBranchClosedOn': 'يوم @day إجازة، اختر يومًا آخر يناسبك',
+    // Day names as the server sends them; English shows them as they are
+    'Sunday': 'الأحد',
+    'Monday': 'الإثنين',
+    'Tuesday': 'الثلاثاء',
+    'Wednesday': 'الأربعاء',
+    'Thursday': 'الخميس',
+    'Friday': 'الجمعة',
+    'Saturday': 'السبت',
     'appLBranchWorkingHours': 'ساعات عمل الفرع',
     'appLMyWallet': 'محفظتي',
     'appLAvailableBalance': 'الرصيد المتاح',
@@ -614,10 +623,9 @@ class AppTranslations extends Translations {
     'appLMinimumSar': '1 - 5000 ر.س',
 
     // Insurance
-    'appLSelectInsuranceType': 'نوع التأمين',
-    'appLDailyInsurance': 'تأمين يومي',
-    'appLDeductibleInsurance': 'تأمين قسط التحمل',
-    'appLDeductibleNote': 'مبلغ التحمل (لا يُخصم الآن)',
+    'appLComprehensiveInsurance': 'تأمين شامل',
+    'appLInsuranceDeductibleNote':
+        'أقصى مبلغ تتحمّله عند وقوع حادث هو @amount شامل الضريبة، ولا يُدفع مع الحجز.',
 
     // Auth Validation & Errors
     'appLInvalidCredentials': 'البريد الإلكتروني أو كلمة المرور غير صحيح.',
@@ -627,7 +635,6 @@ class AppTranslations extends Translations {
 
     'appLCalculating': 'جاري الحساب...',
     'appLEnterRentalDetails': 'أدخل تفاصيل الإيجار لعرض التكلفة',
-    'appLInCaseOfAccident': 'سيتم خصم {amount} في حالة وقوع حوادث',
 
     'appLDays': 'يوم',
     'appLDay': 'يوم',

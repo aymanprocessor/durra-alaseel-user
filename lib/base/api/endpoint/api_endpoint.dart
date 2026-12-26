@@ -1,6 +1,7 @@
 class ApiConfig {
-  static const String mainDomain = "https://dora-rent.com";
-  // static const String mainDomain = "http://192.168.1.221:8001";
+  // static const String mainDomain = "https://dora-rent.com"; // live server
+  // Local FlyEnv site (durra-alaseel.test:8001). Phones cannot resolve .test names, so this is the PC's network address.
+  static const String mainDomain = "http://192.168.1.221:8001";
   static const String baseUrl = "$mainDomain/api/v1";
   static const String languageUrl = "$baseUrl/settings/languages";
 
@@ -64,6 +65,7 @@ enum ApiEndpoint {
   // Booking confirm
   bookingConfirm('/user/car-booking/confirm'),
   getBookingPreview('/user/car-booking/preview'),
+  bookingNoteOptions('/user/car-booking/note-options'),
 
   // Payment
   manualRePayment('/user/car-booking/repayment/submit'),

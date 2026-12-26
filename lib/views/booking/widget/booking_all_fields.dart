@@ -6,17 +6,17 @@ class BookingAllFields extends GetView<BookingController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      controller.selectedInsuranceType.value;
-
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _rentalDetailsCard(context),
           const SizedBox(height: CarboSpacing.x4),
-          _insuranceTypeCard(context),
-          const SizedBox(height: CarboSpacing.x4),
-
-          Obx(() => _deductibleNotice()),
+          InsuranceCard(
+            deductible: controller.selectedCar.deductibleInsurance,
+            currency: BasicServices.baseCurCode.value.isNotEmpty
+                ? BasicServices.baseCurCode.value
+                : 'SAR',
+          ),
           const SizedBox(height: CarboSpacing.x4),
           _deliveryToggleCard(context),
           const SizedBox(height: CarboSpacing.x4),
@@ -37,72 +37,13 @@ class BookingAllFields extends GetView<BookingController> {
           if (!controller.isPickupFromBranch.value)
             const SizedBox(height: CarboSpacing.x4),
           _rentalCalculationCard(context),
-          const SizedBox(height: CarboSpacing.x4),
-          _notesCard(context),
+          if (controller.noteOptions.isNotEmpty) ...[
+            const SizedBox(height: CarboSpacing.x4),
+            _notesCard(context),
+          ],
         ],
       );
     });
-  }
-
-  Widget _deductibleNotice() {
-    if (controller.selectedInsuranceType.value != 'deductible') {
-      return SizedBox.shrink();
-    }
-
-    final deductible = controller.selectedCar.deductibleInsurance;
-    final curCode = BasicServices.baseCurCode.value.isNotEmpty
-        ? BasicServices.baseCurCode.value
-        : 'SAR';
-
-    if (deductible <= 0) return SizedBox.shrink();
-
-    final amountText = '${deductible.toStringAsFixed(0)} $curCode';
-    final messageText = Strings.inCaseOfAccident.tr.replaceAll(
-      '{amount}',
-      amountText,
-    );
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: CarboSpacing.x3,
-        vertical: CarboSpacing.x3,
-      ),
-      decoration: BoxDecoration(
-        color: CarboColors.infoBg,
-        borderRadius: CarboRadius.mdAll,
-        border: Border.all(color: CarboColors.info, width: 1),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 32,
-            height: 32,
-            margin: const EdgeInsets.only(right: CarboSpacing.x2),
-            decoration: BoxDecoration(
-              color: CarboColors.infoBg,
-              borderRadius: CarboRadius.smAll,
-            ),
-            child: const Icon(
-              Icons.info_outline_rounded,
-              size: 18,
-              color: CarboColors.info,
-            ),
-          ),
-          SizedBox(width: CarboSpacing.x2),
-          Expanded(
-            child: Text(
-              messageText,
-              style: CarboTypography.bodyMedium.copyWith(
-                color: CarboColors.info,
-                height: 1.5,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   // ── Shared card container ──────────────────────────────────────────────────
@@ -192,25 +133,7 @@ class BookingAllFields extends GetView<BookingController> {
                     color: CarboColors.primary,
                   ),
                 )
-              else if (showHours)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: CarboSpacing.x3,
-                    vertical: CarboSpacing.x1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: CarboColors.errorBg,
-                    borderRadius: CarboRadius.fullAll,
-                  ),
-                  child: Text(
-                    Strings.deliveryNotAvailable.tr,
-                    style: CarboTypography.labelSmall.copyWith(
-                      color: CarboColors.error,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                )
-              else
+              else if (!showHours)
                 Opacity(
                   opacity: disabled ? 0.45 : 1.0,
                   child: Switch(
@@ -229,33 +152,7 @@ class BookingAllFields extends GetView<BookingController> {
           ),
           if (showHours) ...[
             const SizedBox(height: CarboSpacing.x2),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: CarboSpacing.x3,
-                vertical: CarboSpacing.x2,
-              ),
-              decoration: BoxDecoration(
-                color: CarboColors.infoBg,
-                borderRadius: CarboRadius.mdAll,
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.schedule, size: 16, color: CarboColors.info),
-                  const SizedBox(width: CarboSpacing.x2),
-                  Expanded(
-                    child: Text(
-                      validation.openTime.isNotEmpty
-                          ? '${Strings.pickupTimeOutsideWorkingHours.tr}\n${validation.dayName}: ${validation.openTime} - ${validation.closeTime}'
-                          : '${Strings.pickupTimeOutsideWorkingHours.tr}\n${validation.dayName}',
-                      style: CarboTypography.labelMedium.copyWith(
-                        color: CarboColors.info,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            DeliveryHoursNotice(validation: validation),
           ],
         ],
       ),
@@ -538,7 +435,6 @@ class BookingAllFields extends GetView<BookingController> {
       final taxLabel = BasicServices.taxName.value.isNotEmpty
           ? BasicServices.taxName.value
           : Strings.tax.tr;
-      final insurance = controller.serverInsurance.value;
 
       final days =
           (pricing?['rental_days'] as num?)?.toInt() ??
@@ -547,8 +443,6 @@ class BookingAllFields extends GetView<BookingController> {
       final rentalFees = (pricing?['rental_fees'] as num?)?.toDouble() ?? 0.0;
       final deliveryPrice =
           (pricing?['delivery_price'] as num?)?.toDouble() ?? 0.0;
-      final insuranceTotal =
-          (insurance?['insurance_total'] as num?)?.toDouble() ?? 0.0;
       final taxAmount = (pricing?['tax_amount'] as num?)?.toDouble() ?? 0.0;
       final total = (pricing?['total'] as num?)?.toDouble() ?? 0.0;
       final taxPct = (pricing?['tax_percentage'] as num?)?.toDouble() ?? 15.0;
@@ -578,13 +472,6 @@ class BookingAllFields extends GetView<BookingController> {
               _calcRow(
                 Strings.delivery.tr,
                 '${deliveryPrice.toStringAsFixed(2)} $curCode',
-              ),
-            ],
-            if (insuranceTotal > 0) ...[
-              _calcDivider(),
-              _calcRow(
-                Strings.dailyInsurance.tr,
-                '${insuranceTotal.toStringAsFixed(2)} $curCode',
               ),
             ],
             _calcDivider(),
@@ -901,113 +788,6 @@ class BookingAllFields extends GetView<BookingController> {
   Widget _calcDivider() =>
       const Divider(height: 1, thickness: 0.5, color: CarboColors.border);
 
-  // ── Section: Insurance Type ───────────────────────────────────────────────
-  Widget _insuranceTypeCard(BuildContext context) {
-    return _sectionCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _sectionHeader(Icons.shield_outlined, Strings.selectInsuranceType.tr),
-          Obx(() {
-            final selected = controller.selectedInsuranceType.value;
-            return Column(
-              children: [
-                _insuranceTile(
-                  icon: Icons.verified_user_outlined,
-                  title: Strings.dailyInsurance.tr,
-                  value: 'daily',
-                  selected: selected,
-                ),
-                const SizedBox(height: CarboSpacing.x3),
-                _insuranceTile(
-                  icon: Icons.account_balance_wallet_outlined,
-                  title: Strings.deductibleInsurance.tr,
-                  value: 'deductible',
-                  selected: selected,
-                ),
-              ],
-            );
-          }),
-        ],
-      ),
-    );
-  }
-
-  Widget _insuranceTile({
-    required IconData icon,
-    required String title,
-    required String value,
-    required String selected,
-  }) {
-    final isSelected = selected == value;
-    return GestureDetector(
-      onTap: () => controller.setInsuranceType(value),
-      child: AnimatedContainer(
-        duration: CarboDuration.normal,
-        padding: const EdgeInsets.all(CarboSpacing.x3),
-        decoration: BoxDecoration(
-          color: isSelected ? CarboColors.primaryLight : CarboColors.background,
-          borderRadius: CarboRadius.mdAll,
-          border: Border.all(
-            color: isSelected ? CarboColors.primary : CarboColors.border,
-            width: isSelected ? 1.5 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isSelected ? CarboColors.primary : CarboColors.surface,
-                borderRadius: CarboRadius.smAll,
-              ),
-              child: Icon(
-                icon,
-                size: 18,
-                color: isSelected ? Colors.white : CarboColors.textSecondary,
-              ),
-            ),
-            const SizedBox(width: CarboSpacing.x3),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: CarboTypography.titleSmall.copyWith(
-                      color: isSelected
-                          ? CarboColors.primary
-                          : const Color.fromARGB(255, 19, 19, 19),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            AnimatedContainer(
-              duration: CarboDuration.normal,
-              width: 20,
-              height: 20,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isSelected ? CarboColors.primary : Colors.transparent,
-                border: Border.all(
-                  color: isSelected ? CarboColors.primary : CarboColors.border,
-                  width: 1.5,
-                ),
-              ),
-              child: isSelected
-                  ? const Icon(Icons.check, size: 12, color: Colors.white)
-                  : null,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   // ── Section 5: Notes ──────────────────────────────────────────────────────
   Widget _notesCard(BuildContext context) {
     return _sectionCard(
@@ -1015,15 +795,10 @@ class BookingAllFields extends GetView<BookingController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _sectionHeader(Icons.notes_outlined, Strings.additionalNotes.tr),
-          PrimaryInputWidget(
-            skipEnterText: true,
-            optionalText: Strings.Optional,
-            label: Strings.note,
-            maxLines: 4,
-            controller: controller.noteController,
-            hintText: Strings.writeHere,
-            textInputType: TextInputType.name,
-            showBorderSide: true,
+          NoteOptionsPicker(
+            options: controller.noteOptions.toList(),
+            selectedIds: controller.selectedNoteIds.toList(),
+            onToggle: controller.toggleNote,
           ),
         ],
       ),

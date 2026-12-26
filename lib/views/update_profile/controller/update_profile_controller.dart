@@ -26,6 +26,7 @@ class UpdateProfileController extends GetxController {
   List<Country> countryList = [];
 
   RxString countrySelectMethod = ''.obs;
+  RxString country = ''.obs;
   RxString gender = ''.obs;
   RxString genderSelectMethod = ''.obs;
   RxString userEmail = ''.obs;
@@ -80,7 +81,8 @@ class UpdateProfileController extends GetxController {
     cityController.text = userInfo.city ?? '';
     mobileController.text = userInfo.mobile ?? '';
     stateController.text = userInfo.state ?? '';
-    countrySelectMethod.value = userInfo.country ?? '';
+    country.value = userInfo.country ?? '';
+    countrySelectMethod.value = country.value;
     gender.value = userInfo.gender ?? '';
     genderSelectMethod.value = gender.value == 'male'
         ? Strings.male.tr
@@ -112,6 +114,7 @@ class UpdateProfileController extends GetxController {
         Country(
           id: element.id,
           name: element.name,
+          nameAr: element.nameAr,
           mobileCode: element.mobileCode,
           currencyName: element.currencyName,
           currencyCode: element.currencyCode,
@@ -119,6 +122,8 @@ class UpdateProfileController extends GetxController {
         ),
       );
     });
+    final savedCountry = countryList.firstWhereOrNull((c) => c.name == country.value);
+    if (savedCountry != null) countrySelectMethod.value = savedCountry.title;
   }
 
   // Profile Update
@@ -141,7 +146,7 @@ class UpdateProfileController extends GetxController {
       'state': stateController.text,
       'postal_code': zipCodeController.text,
       'address': addressController.text,
-      'country': countrySelectMethod.value,
+      'country': country.value,
       'gender': gender.value,
     };
 

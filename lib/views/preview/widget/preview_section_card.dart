@@ -462,13 +462,6 @@ class _PricingCard extends StatelessWidget {
                   value: pricingBreakdown.rentalFees,
                   currency: currency,
                 ),
-                if (double.tryParse(pricingBreakdown.insuranceTotal) != null &&
-                    double.parse(pricingBreakdown.insuranceTotal) > 0)
-                  _PricingRow(
-                    label: Strings.dailyInsurance.tr,
-                    value: pricingBreakdown.insuranceTotal,
-                    currency: currency,
-                  ),
                 if (double.tryParse(pricingBreakdown.deliveryPrice) != null &&
                     double.parse(pricingBreakdown.deliveryPrice) > 0)
                   _PricingRow(
@@ -619,7 +612,7 @@ class _DeductibleInfoRow extends StatelessWidget {
             const SizedBox(width: CarboSpacing.x2),
             Expanded(
               child: Text(
-                '${Strings.deductibleNote.tr}: ${amount.toStringAsFixed(0)} $currency',
+                InsuranceCard.deductibleText(amount, currency),
                 style: CarboTypography.bodySmall.copyWith(
                   color: CarboColors.info,
                 ),

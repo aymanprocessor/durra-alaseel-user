@@ -6,6 +6,8 @@ import 'package:carbo/models/datetime_validation_result.dart';
 import 'package:carbo/services/delivery_api_service.dart';
 import 'package:carbo/base/api/endpoint/api_endpoint.dart';
 import 'package:carbo/base/api/method/api_method.dart';
+import 'package:carbo/base/api/method/request_process.dart';
+import 'package:carbo/views/booking/model/note_options_model.dart';
 import 'package:http/http.dart' as http;
 import 'dart:async';
 import 'dart:convert';
@@ -20,7 +22,6 @@ class BookingController extends GetxController {
   final dateController = TextEditingController();
   final timeController = TextEditingController();
   final emailController = TextEditingController();
-  final noteController = TextEditingController();
   final mobileController = TextEditingController();
   final rentalDaysController = TextEditingController();
 
@@ -30,6 +31,11 @@ class BookingController extends GetxController {
   RxString selectedPickupDate = ''.obs;
   RxString selectedPickupTime = ''.obs;
   var isChecked = false.obs;
+
+  // Booking notes: the admin's list and the picked ones
+  final noteOptions = <NoteOption>[].obs;
+  final selectedNoteIds = <int>[].obs;
+  final _isLoadingNotes = false.obs;
 
   // Delivery option state
   final deliveryCheckResult = Rxn<DeliveryCheckResult>();
@@ -50,21 +56,17 @@ class BookingController extends GetxController {
   late CarItem selectedCar;
   RxString carFee = '0'.obs;
   RxInt rentalDaysCount = 0.obs;
-  RxString selectedInsuranceType = 'daily'.obs;
+  /// Comprehensive insurance is the only type; the server still expects a value.
+  static const insuranceType = 'deductible';
 
   // ── Server-side pricing state ────────────────────────────────────────────
   final serverPricing = Rxn<Map<String, dynamic>>();
-  final serverInsurance = Rxn<Map<String, dynamic>>();
   final pricingLoading = false.obs;
   final pricingError = ''.obs;
   Timer? _pricingDebounce;
     Timer? _validateDebounce;  
 
   int _pricingRequestId = 0;  
-  void setInsuranceType(String type) {
-    selectedInsuranceType.value = type;
-  }
-
   bool? get deliveryAvailable {
     return selectedCar.branch?.isDeliveryAvailable;
   }
@@ -143,7 +145,6 @@ class BookingController extends GetxController {
     deliveryCheckResult.value = null;
     selectedDeliveryLocation.value = null;
     serverPricing.value = null;
-    serverInsurance.value = null;
 
     // Auto-populate email and phone from LocalStorage (hidden fields)
     emailController.text = LocalStorage.email;
@@ -180,8 +181,6 @@ class BookingController extends GetxController {
       _updateFormValidity();
       _onFieldChanged();
     });
-    // Insurance type → no validation needed, go straight to pricing
-    ever(selectedInsuranceType, (_) => _onPricingInputsChanged());
     rentalDaysController.addListener(() {
       _updateFormValidity();
       _onFieldChanged();
@@ -193,7 +192,26 @@ class BookingController extends GetxController {
       isPickupFromBranch.value = true;
     }
 
+    _loadNoteOptions();
+
     super.onInit();
+  }
+
+  /// Notes are optional: when the list cannot be loaded, the section stays hidden.
+  Future<void> _loadNoteOptions() async {
+    await RequestProcess().request<NoteOptionsModel>(
+      fromJson: NoteOptionsModel.fromJson,
+      apiEndpoint: ApiEndpoint.bookingNoteOptions,
+      isLoading: _isLoadingNotes,
+      showErrorMessage: false,
+      onSuccess: (value) => noteOptions.assignAll(value?.noteOptions ?? []),
+    );
+  }
+
+  void toggleNote(int id) {
+    selectedNoteIds.contains(id)
+        ? selectedNoteIds.remove(id)
+        : selectedNoteIds.add(id);
   }
 
   void _updateFormValidity() {
@@ -378,7 +396,6 @@ class BookingController extends GetxController {
     } else {
       // Missing date or time — clear pricing, no shimmer
       serverPricing.value = null;
-      serverInsurance.value = null;
       pricingLoading.value = false;
       pricingError.value = '';
     }
@@ -391,7 +408,6 @@ class BookingController extends GetxController {
   Future<void> _validateDateTimeThenPricing() async {
     if (selectedPickupDate.value.isEmpty || selectedPickupTime.value.isEmpty) {
       serverPricing.value = null;
-      serverInsurance.value = null;
       pricingLoading.value = false;
       return;
     }
@@ -426,6 +442,11 @@ class BookingController extends GetxController {
         name: 'pricing_flow',
       );
 
+      // The delivery switch is hidden now, so do not leave delivery selected behind it.
+      if (!result.isValid && !isPickupFromBranch.value) {
+        isPickupFromBranch.value = true;
+      }
+
       // ALWAYS proceed to pricing — server re-validates anyway.
       // isValid only controls the delivery toggle UI.
       _onPricingInputsChanged();
@@ -439,7 +460,7 @@ class BookingController extends GetxController {
   }
 
   /// Called ONLY after validation passes, or when a non-datetime
-  /// field changes (insurance type, delivery toggle).
+  /// field changes (delivery toggle).
   /// Sets loading immediately and debounces the actual API call.
   void _onPricingInputsChanged() {
     _pricingDebounce?.cancel();
@@ -462,7 +483,6 @@ class BookingController extends GetxController {
     if (days <= 0 || pickupDate.isEmpty || pickupTime.isEmpty) {
       if (requestId == _pricingRequestId) {
         serverPricing.value = null;
-        serverInsurance.value = null;
         pricingLoading.value = false;
       }
       return;
@@ -478,7 +498,7 @@ class BookingController extends GetxController {
       final body = <String, dynamic>{
         'car_id': selectedCar.id,
         'rental_days': days,
-        'insurance_type': selectedInsuranceType.value,
+        'insurance_type': insuranceType,
         'pickup_date': pickupDate,
         'pickup_time': pickupTime,
         'include_delivery': !isPickupFromBranch.value,
@@ -518,9 +538,6 @@ class BookingController extends GetxController {
         serverPricing.value = data['pricing_breakdown'] is Map
             ? Map<String, dynamic>.from(data['pricing_breakdown'] as Map)
             : null;
-        serverInsurance.value = data['insurance_breakdown'] is Map
-            ? Map<String, dynamic>.from(data['insurance_breakdown'] as Map)
-            : null;
         pricingError.value = '';
         developer.log(
           'Pricing OK: rental_fees=${serverPricing.value?['rental_fees']}, '
@@ -555,7 +572,6 @@ class BookingController extends GetxController {
     dateController.dispose();
     timeController.dispose();
     emailController.dispose();
-    noteController.dispose();
     mobileController.dispose();
     rentalDaysController.dispose();
     super.onClose();

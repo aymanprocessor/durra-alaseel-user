@@ -195,6 +195,7 @@ class Strings {
   // KYC (Know Your Customer) / Identification
   static const String kycVerification = "appLKycVerification";
   static const String save = "appLSave";
+  static const String search = "appLSearch";
   static const String tapToAddPhoto = "appLTapToAddPhoto";
   static const String tapToChange = "appLTapToChange";
   static const String uploaded = "appLUploaded";
@@ -238,13 +239,13 @@ class Strings {
   // Branch Delivery Status
   static const String branchDelivery = "appLBranchDelivery";
   static const String deliveryAvailable = "appLDeliveryAvailable";
-  static const String deliveryNotAvailable = "appLDeliveryNotAvailable";
   static const String deliveryUnknown = "appLDeliveryUnknown";
 
   // Booking Form
   static const String deliveryLocation = "appLDeliveryLocation";
   static const String rentalDetails = "appLRentalDetails";
   static const String additionalNotes = "appLAdditionalNotes";
+  static const String pickNotesHint = "appLPickNotesHint";
   static const String checkingDelivery = "appLCheckingDelivery";
   static const String withinDeliveryRange = "appLWithinDeliveryRange";
 
@@ -284,8 +285,8 @@ class Strings {
   static const String amountToCharge = "appLAmountToCharge";
 
   // DateTime Validation
-  static const String pickupTimeOutsideWorkingHours =
-      "appLPickupTimeOutsideWorkingHours";
+  static const String deliveryInWorkingHours = "appLDeliveryInWorkingHours";
+  static const String branchClosedOn = "appLBranchClosedOn";
   static const String branchWorkingHours = "appLBranchWorkingHours";
 
   // Wallet Screen
@@ -299,10 +300,8 @@ class Strings {
   static const String minimumSar = "appLMinimumSar";
 
   // Insurance
-  static const String selectInsuranceType = "appLSelectInsuranceType";
-  static const String dailyInsurance = "appLDailyInsurance";
-  static const String deductibleInsurance = "appLDeductibleInsurance";
-  static const String deductibleNote = "appLDeductibleNote";
+  static const String comprehensiveInsurance = "appLComprehensiveInsurance";
+  static const String insuranceDeductibleNote = "appLInsuranceDeductibleNote";
 
   // Auth Validation & Errors
   static const String invalidCredentials = "appLInvalidCredentials";
@@ -313,7 +312,6 @@ class Strings {
   // Pricing Preview (server-side)
   static const String calculating = "appLCalculating";
   static const String enterRentalDetails = "appLEnterRentalDetails";
-  static const String inCaseOfAccident = "appLInCaseOfAccident";
 
   static const String day = "appLDay";
   static const String twoDays = "appLTwoDays";

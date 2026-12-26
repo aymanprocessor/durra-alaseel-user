@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../design_system/carbo_ds.dart';
 import '../utils/basic_import.dart';
 
 abstract class CountryDropdownModel {
@@ -165,10 +166,16 @@ class _CountryDropDownState<T> extends State<CountryDropDown<T>>
                 _buildFilteredItemsList(dropdownHeight)
               else
                 Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text(
-                    'No data found',
-                    style: CustomStyle.titleMedium,
+                  padding: const EdgeInsets.all(CarboSpacing.x5),
+                  child: Column(
+                    children: [
+                      const Icon(Icons.search_off_rounded, size: 36, color: CarboColors.textDisabled),
+                      const SizedBox(height: CarboSpacing.x2),
+                      Text(
+                        Strings.noDataFound.tr,
+                        style: CarboTypography.bodyMedium.copyWith(color: CarboColors.textSecondary),
+                      ),
+                    ],
                   ),
                 ),
             ],
@@ -178,30 +185,48 @@ class _CountryDropDownState<T> extends State<CountryDropDown<T>>
     );
   }
 
+  void _filterItems(String value) {
+    filteredItems = widget.itemsList
+        .where((item) => _getItemTitle(item).toLowerCase().contains(value.trim().toLowerCase()))
+        .toList();
+    _overlayEntry?.markNeedsBuild();
+  }
+
   Widget _buildSearchField() {
     return Padding(
-      padding:
-          EdgeInsets.symmetric(horizontal: Dimensions.horizontalSize * 0.5),
-      child: TextField(
-        controller: searchController,
-        onChanged: (value) {
-          setState(() {
-            filteredItems = widget.itemsList
-                .where((item) => _getItemTitle(item)
-                    .toLowerCase()
-                    .contains(value.toLowerCase()))
-                .toList();
-          });
-        },
-        cursorColor: CustomColor.primary,
-        decoration: InputDecoration(
-          hintText: 'Search',
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(color: CustomColor.primary),
+      padding: const EdgeInsets.fromLTRB(CarboSpacing.x3, CarboSpacing.x1, CarboSpacing.x3, CarboSpacing.x2),
+      child: ValueListenableBuilder<TextEditingValue>(
+        valueListenable: searchController,
+        builder: (context, value, _) => TextField(
+          controller: searchController,
+          autofocus: true,
+          onChanged: _filterItems,
+          cursorColor: CarboColors.primary,
+          style: CarboTypography.bodyMedium,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: Strings.search.tr,
+            hintStyle: CarboTypography.bodyMedium.copyWith(color: CarboColors.textSecondary),
+            prefixIcon: const Icon(Icons.search_rounded, color: CarboColors.textSecondary),
+            suffixIcon: value.text.isEmpty
+                ? null
+                : IconButton(
+                    icon: const Icon(Icons.close_rounded, size: 20, color: CarboColors.textSecondary),
+                    onPressed: () {
+                      searchController.clear();
+                      _filterItems('');
+                    },
+                  ),
+            filled: true,
+            fillColor: CarboColors.background,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(vertical: CarboSpacing.x3),
+            border: const OutlineInputBorder(borderRadius: CarboRadius.mdAll, borderSide: BorderSide.none),
+            enabledBorder: const OutlineInputBorder(borderRadius: CarboRadius.mdAll, borderSide: BorderSide.none),
+            focusedBorder: const OutlineInputBorder(
+              borderRadius: CarboRadius.mdAll,
+              borderSide: BorderSide(color: CarboColors.primary, width: 1.5),
+            ),
           ),
         ),
       ),

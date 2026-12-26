@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-11-23T02:12:45.313Z
-> Files: 506 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-11-23T02:46:39.818Z
+> Files: 507 tracked | Anatomy hits: 0 | Misses: 0
 
 ## ./
 
@@ -235,6 +235,10 @@
 
 - `server-stopped` (~14 tok)
 - `server.pid` (~2 tok)
+
+## C:/Users/PC/AppData/Local/Temp/claude/d4924857de46d024/87e0aff3-ec44-46f1-b13b-eb57e26879b2/scratchpad/
+
+- `gen_ar.py` (~1340 tok)
 
 ## Docs/
 
