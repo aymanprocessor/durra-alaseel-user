@@ -101,6 +101,11 @@ class Strings {
   static const String resetPasswordTile = "appLResetPasswordTile";
   static const String resetPasswordDes = "appLResetPasswordDes";
   static const String Country = "appLCountry";
+  static const String countryOfResidence = "appLCountryOfResidence";
+  static const String closingInSeconds = "appLClosingInSeconds";
+  static const String gender = "appLGender";
+  static const String male = "appLMale";
+  static const String female = "appLFemale";
   static const String selectArea = "appLSelectArea";
   static const String myProfile = "appLMyProfile";
   static const String SelectADate = "appLSelectADate";
@@ -189,6 +194,12 @@ class Strings {
 
   // KYC (Know Your Customer) / Identification
   static const String kycVerification = "appLKycVerification";
+  static const String save = "appLSave";
+  static const String search = "appLSearch";
+  static const String tapToAddPhoto = "appLTapToAddPhoto";
+  static const String tapToChange = "appLTapToChange";
+  static const String uploaded = "appLUploaded";
+  static const String notSaved = "appLNotSaved";
   static const String nationalId = "appLNationalId";
   static const String drivingLicense = "appLDrivingLicense";
   static const String uploadImage = "appLUploadImage";
@@ -228,13 +239,13 @@ class Strings {
   // Branch Delivery Status
   static const String branchDelivery = "appLBranchDelivery";
   static const String deliveryAvailable = "appLDeliveryAvailable";
-  static const String deliveryNotAvailable = "appLDeliveryNotAvailable";
   static const String deliveryUnknown = "appLDeliveryUnknown";
 
   // Booking Form
   static const String deliveryLocation = "appLDeliveryLocation";
   static const String rentalDetails = "appLRentalDetails";
   static const String additionalNotes = "appLAdditionalNotes";
+  static const String pickNotesHint = "appLPickNotesHint";
   static const String checkingDelivery = "appLCheckingDelivery";
   static const String withinDeliveryRange = "appLWithinDeliveryRange";
 
@@ -274,8 +285,8 @@ class Strings {
   static const String amountToCharge = "appLAmountToCharge";
 
   // DateTime Validation
-  static const String pickupTimeOutsideWorkingHours =
-      "appLPickupTimeOutsideWorkingHours";
+  static const String deliveryInWorkingHours = "appLDeliveryInWorkingHours";
+  static const String branchClosedOn = "appLBranchClosedOn";
   static const String branchWorkingHours = "appLBranchWorkingHours";
 
   // Wallet Screen
@@ -289,10 +300,9 @@ class Strings {
   static const String minimumSar = "appLMinimumSar";
 
   // Insurance
-  static const String selectInsuranceType = "appLSelectInsuranceType";
-  static const String dailyInsurance = "appLDailyInsurance";
-  static const String deductibleInsurance = "appLDeductibleInsurance";
-  static const String deductibleNote = "appLDeductibleNote";
+  static const String comprehensiveInsurance = "appLComprehensiveInsurance";
+  static const String insuranceDeductibleNote = "appLInsuranceDeductibleNote";
+  static const String insuranceDeductibleNoteNoAmount = "appLInsuranceDeductibleNoteNoAmount";
 
   // Auth Validation & Errors
   static const String invalidCredentials = "appLInvalidCredentials";
@@ -303,7 +313,6 @@ class Strings {
   // Pricing Preview (server-side)
   static const String calculating = "appLCalculating";
   static const String enterRentalDetails = "appLEnterRentalDetails";
-  static const String inCaseOfAccident = "appLInCaseOfAccident";
 
   static const String day = "appLDay";
   static const String twoDays = "appLTwoDays";
@@ -315,4 +324,11 @@ class Strings {
   static const String rejectionReason = 'appLRejectionReason';
   static const String cancelReason = 'appLCancelReason';
   static const String cancelled = 'appLCancelled';
+
+  // Profile
+  static const String updatePersonalInformation = 'appLUpdatePersonalInformation';
+  static const String personalInformation = 'appLPersonalInformation';
+  static const String updatePhoto = 'appLUpdatePhoto';
+  static const String gallery = 'appLGallery';
+  static const String camera = 'appLCamera';
 }

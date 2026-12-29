@@ -143,6 +143,16 @@ class KycController extends GetxController {
   //                    UPLOAD OPERATIONS (POST)
   // ============================================================
 
+  bool get hasPendingChanges =>
+      _selectedNationalIdImage.value != null || _selectedDrivingLicenseImage.value != null;
+
+  bool get isSaving => _isUploadingNationalId.value || _isUploadingDrivingLicense.value;
+
+  Future<void> saveAll() async {
+    if (_selectedNationalIdImage.value != null) await uploadNationalIdImage();
+    if (_selectedDrivingLicenseImage.value != null) await uploadDrivingLicenseImage();
+  }
+
   /// Upload national ID image
   Future<void> uploadNationalIdImage() async {
     final imageFile = _selectedNationalIdImage.value;

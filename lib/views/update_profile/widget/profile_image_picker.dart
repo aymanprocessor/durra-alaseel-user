@@ -122,7 +122,7 @@ class ProfileImagePicker extends GetView<UpdateProfileController> {
               borderRadius: CarboRadius.fullAll,
             ),
           ),
-          Text('Update Photo',
+          Text(Strings.updatePhoto.tr,
               style: CarboTypography.titleMedium
                   .copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: CarboSpacing.x5),
@@ -132,7 +132,7 @@ class ProfileImagePicker extends GetView<UpdateProfileController> {
                 child: _pickerOption(
                   context,
                   icon: Icons.photo_library_rounded,
-                  label: 'Gallery',
+                  label: Strings.fromGallery.tr,
                   onTap: () {
                     Navigator.of(context).pop();
                     controller.pickImage(ImageSource.gallery);
@@ -144,7 +144,7 @@ class ProfileImagePicker extends GetView<UpdateProfileController> {
                 child: _pickerOption(
                   context,
                   icon: Icons.camera_alt_rounded,
-                  label: 'Camera',
+                  label: Strings.fromCamera.tr,
                   onTap: () {
                     Navigator.of(context).pop();
                     controller.pickImage(ImageSource.camera);

@@ -70,9 +70,9 @@ class _BookingDetailsBody extends StatelessWidget {
               _PriceBreakdownCard(booking: booking),
               const SizedBox(height: CarboSpacing.x3),
               _VendorInfoCard(booking: booking),
-              if (booking.message.isNotEmpty) ...[
+              if (booking.noteText.isNotEmpty) ...[
                 const SizedBox(height: CarboSpacing.x3),
-                _NoteCard(message: booking.message),
+                _NoteCard(message: booking.noteText),
               ],
               if (_shouldShowRejectionReason()) ...[
                 const SizedBox(height: CarboSpacing.x3),

@@ -97,6 +97,10 @@ class PrimaryInputWidget extends StatefulWidget {
 }
 
 class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
+  bool get _isNumericField =>
+      widget.textInputType == TextInputType.phone ||
+      widget.textInputType == TextInputType.number;
+
   FocusNode? focusNode;
   bool isVisibility = true;
 
@@ -165,7 +169,10 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
             focusNode: focusNode,
             autofocus: widget.autoFocus,
             style: _setFontStyle(),
-            inputFormatters: widget.inputFormatters,
+            inputFormatters: _isNumericField
+                ? [_EnglishDigitsFormatter(), ...?widget.inputFormatters]
+                : widget.inputFormatters,
+            textDirection: _isNumericField ? TextDirection.ltr : null,
             obscureText: widget.isPasswordField ? isVisibility : false,
             textInputAction: TextInputAction.next,
             keyboardType: widget.textInputType,
@@ -430,5 +437,20 @@ class _PrimaryInputWidgetState extends State<PrimaryInputWidget> {
             border: Border.all(width: 1, color: Color(0xffE8E8E8)),
             borderRadius: BorderRadius.circular(Dimensions.radius * 1.2),
           );
+  }
+}
+class _EnglishDigitsFormatter extends TextInputFormatter {
+  static const _arabic = '٠١٢٣٤٥٦٧٨٩';
+  static const _persian = '۰۱۲۳۴۵۶۷۸۹';
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final buffer = StringBuffer();
+    for (final ch in newValue.text.split('')) {
+      final a = _arabic.indexOf(ch);
+      final p = _persian.indexOf(ch);
+      buffer.write(a >= 0 ? '$a' : p >= 0 ? '$p' : ch);
+    }
+    return newValue.copyWith(text: buffer.toString());
   }
 }

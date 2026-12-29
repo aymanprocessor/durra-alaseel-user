@@ -1,3 +1,4 @@
+import 'package:carbo/views/booking/model/note_options_model.dart';
 import 'dart:convert';
 
 class HistoryModel {
@@ -78,6 +79,7 @@ class History {
   DateTime pickupDate;
   dynamic roundPickupDate;
   String message;
+  List<NoteOption> noteOptions;
   int status;
   dynamic returnDate;
   dynamic originalRentalDays;
@@ -128,6 +130,7 @@ class History {
     required this.pickupDate,
     this.roundPickupDate,
     required this.message,
+    this.noteOptions = const [],
     required this.status,
     this.returnDate,
     this.originalRentalDays,
@@ -141,6 +144,11 @@ class History {
     required this.updatedAt,
     required this.cars,
   });
+
+  /// The picked notes in the app's language, or the free text of an older booking.
+  String get noteText => noteOptions.isEmpty
+      ? message
+      : noteOptions.map((e) => '• ${e.name}').join('\n');
 
   factory History.fromJson(Map<String, dynamic> json) => History(
         id: json["id"] ?? 0,
@@ -179,6 +187,7 @@ class History {
         pickupDate: DateTime.parse(json["pickup_date"]),
         roundPickupDate: json["round_pickup_date"],
         message: json["message"] ?? '',
+        noteOptions: NoteOption.listFromJson(json["note_options"]),
         status: json["status"] ?? 0,
         returnDate: json["return_date"],
         originalRentalDays: json["original_rental_days"],
@@ -231,6 +240,7 @@ class History {
             "${pickupDate.year.toString().padLeft(4, '0')}-${pickupDate.month.toString().padLeft(2, '0')}-${pickupDate.day.toString().padLeft(2, '0')}",
         "round_pickup_date": roundPickupDate,
         "message": message,
+        "note_options": noteOptions.map((e) => e.toJson()).toList(),
         "status": status,
         "return_date": returnDate,
         "original_rental_days": originalRentalDays,

@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:developer' as developer;
+import 'package:http/http.dart' as http;
+import '../../../base/api/method/api_method.dart';
 import 'package:get/get.dart';
 import '../../../base/api/endpoint/api_endpoint.dart';
 import '../../../base/api/method/request_process.dart';
@@ -89,6 +92,20 @@ class WalletController extends GetxController {
   }
 
   // ── Polling after payment webview returns ─────────────────────────────────
+
+  Future<void> verifyRecharge(String invoiceId) async {
+    try {
+      final response = await http.post(
+        Uri.parse(ApiConfig.walletRechargeVerifyUrl(invoiceId)),
+        headers: await bearerHeaderInfo(),
+      );
+      developer.log('verifyRecharge ${response.statusCode}: ${response.body}', name: 'Wallet');
+    } catch (e) {
+      developer.log('verifyRecharge error: $e', name: 'Wallet');
+    }
+    await fetchWallet();
+    fetchTransactions(refresh: true);
+  }
 
   void startPollingAfterPayment() {
     _pollCount = 0;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:carbo/base/design_system/carbo_ds.dart';
 import 'package:carbo/base/utils/basic_import.dart';
 import 'package:carbo/views/kyc/controller/kyc_controller.dart';
 import 'package:carbo/views/kyc/widget/document_card.dart';

@@ -2,12 +2,12 @@
   "version": 1,
   "created_at": "2026-05-11T21:20:18.042Z",
   "lifetime": {
-    "total_tokens_estimated": 27917,
-    "total_reads": 16,
-    "total_writes": 3,
-    "total_sessions": 1,
+    "total_tokens_estimated": 42898,
+    "total_reads": 23,
+    "total_writes": 15,
+    "total_sessions": 11,
     "anatomy_hits": 16,
-    "anatomy_misses": 0,
+    "anatomy_misses": 7,
     "repeated_reads_blocked": 1,
     "estimated_savings_vs_bare_cli": 3631
   },
@@ -154,6 +154,319 @@
         "writes_count": 3,
         "repeated_reads_blocked": 1,
         "anatomy_lookups": 8
+      }
+    },
+    {
+      "id": "session-2026-11-23-0234",
+      "started": "2026-11-23T00:34:47.817Z",
+      "ended": "2026-11-23T01:06:52.723Z",
+      "reads": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_payment_webview_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 0,
+        "reads_count": 1,
+        "writes_count": 0,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0234",
+      "started": "2026-11-23T00:34:47.817Z",
+      "ended": "2026-11-23T01:22:01.940Z",
+      "reads": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_payment_webview_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_screen.dart",
+          "tokens_estimated": 62,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 62,
+        "reads_count": 2,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0234",
+      "started": "2026-11-23T00:34:47.817Z",
+      "ended": "2026-11-23T01:25:37.178Z",
+      "reads": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_payment_webview_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_screen.dart",
+          "tokens_estimated": 62,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 62,
+        "reads_count": 2,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0234",
+      "started": "2026-11-23T00:34:47.817Z",
+      "ended": "2026-11-23T01:27:17.844Z",
+      "reads": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_payment_webview_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        },
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_screen.dart",
+          "tokens_estimated": 0,
+          "was_repeated": false,
+          "anatomy_had_description": false
+        }
+      ],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/wallet/screen/wallet_screen.dart",
+          "tokens_estimated": 62,
+          "action": "edit"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 62,
+        "reads_count": 2,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0409",
+      "started": "2026-11-23T02:09:40.688Z",
+      "ended": "2026-11-23T02:14:02.185Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/kyc/widget/document_card.dart",
+          "tokens_estimated": 1887,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1887,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0409",
+      "started": "2026-11-23T02:09:40.688Z",
+      "ended": "2026-11-23T02:16:11.076Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/kyc/widget/document_card.dart",
+          "tokens_estimated": 1887,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1887,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0409",
+      "started": "2026-11-23T02:09:40.688Z",
+      "ended": "2026-11-23T02:16:58.244Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/kyc/widget/document_card.dart",
+          "tokens_estimated": 1887,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1887,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0409",
+      "started": "2026-11-23T02:09:40.688Z",
+      "ended": "2026-11-23T02:20:33.290Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/kyc/widget/document_card.dart",
+          "tokens_estimated": 1887,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1887,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0409",
+      "started": "2026-11-23T02:09:40.688Z",
+      "ended": "2026-11-23T02:22:02.763Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "L:/DATA/Dora Alaseel/Source Code/durra-alaseel-user/lib/views/kyc/widget/document_card.dart",
+          "tokens_estimated": 1887,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1887,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0439",
+      "started": "2026-11-23T02:39:58.053Z",
+      "ended": "2026-11-23T02:48:11.517Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "C:/Users/PC/AppData/Local/Temp/claude/d4924857de46d024/87e0aff3-ec44-46f1-b13b-eb57e26879b2/scratchpad/gen_ar.py",
+          "tokens_estimated": 1340,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1340,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0439",
+      "started": "2026-11-23T02:39:58.053Z",
+      "ended": "2026-11-23T02:50:54.826Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "C:/Users/PC/AppData/Local/Temp/claude/d4924857de46d024/87e0aff3-ec44-46f1-b13b-eb57e26879b2/scratchpad/gen_ar.py",
+          "tokens_estimated": 1340,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1340,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0439",
+      "started": "2026-11-23T02:39:58.053Z",
+      "ended": "2026-11-23T02:52:38.137Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "C:/Users/PC/AppData/Local/Temp/claude/d4924857de46d024/87e0aff3-ec44-46f1-b13b-eb57e26879b2/scratchpad/gen_ar.py",
+          "tokens_estimated": 1340,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1340,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
+      }
+    },
+    {
+      "id": "session-2026-11-23-0439",
+      "started": "2026-11-23T02:39:58.053Z",
+      "ended": "2026-11-23T02:53:43.753Z",
+      "reads": [],
+      "writes": [
+        {
+          "file": "C:/Users/PC/AppData/Local/Temp/claude/d4924857de46d024/87e0aff3-ec44-46f1-b13b-eb57e26879b2/scratchpad/gen_ar.py",
+          "tokens_estimated": 1340,
+          "action": "create"
+        }
+      ],
+      "totals": {
+        "input_tokens_estimated": 0,
+        "output_tokens_estimated": 1340,
+        "reads_count": 0,
+        "writes_count": 1,
+        "repeated_reads_blocked": 0,
+        "anatomy_lookups": 0
       }
     }
   ],

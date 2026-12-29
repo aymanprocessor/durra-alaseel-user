@@ -29,14 +29,14 @@ class ImagePickerBottomSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    Strings.selectImageSource,
+                    Strings.selectImageSource.tr,
                     style: Get.theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
                 IconButton(
-                  onPressed: () => Get.back(),
+                  onPressed: () => Navigator.of(context).pop(),
                   icon: Icon(Icons.close),
                 )
               ],
@@ -46,9 +46,9 @@ class ImagePickerBottomSheet extends StatelessWidget {
           // Gallery Option
           ListTile(
             leading: Icon(Icons.photo_library, color: CustomColor.primary),
-            title: Text(Strings.fromGallery),
+            title: Text(Strings.fromGallery.tr),
             onTap: () {
-              Get.back();
+              Navigator.of(context).pop();
               onGalleryTap();
             },
           ),
@@ -56,9 +56,9 @@ class ImagePickerBottomSheet extends StatelessWidget {
           // Camera Option
           ListTile(
             leading: Icon(Icons.camera_alt, color: CustomColor.primary),
-            title: Text(Strings.fromCamera),
+            title: Text(Strings.fromCamera.tr),
             onTap: () {
-              Get.back();
+              Navigator.of(context).pop();
               onCameraTap();
             },
           ),

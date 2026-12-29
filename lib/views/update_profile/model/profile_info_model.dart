@@ -1,4 +1,5 @@
 import '../../../base/widgets/country_drop_down.dart';
+import '../../../languages/locale_service.dart';
 
 class ProfileInfoModel {
   Message message;
@@ -55,6 +56,7 @@ class Data {
 class Country implements CountryDropdownModel{
   int id;
   String name;
+  String nameAr;
   String mobileCode;
   String currencyName;
   String currencyCode;
@@ -63,6 +65,7 @@ class Country implements CountryDropdownModel{
   Country({
     required this.id,
     required this.name,
+    this.nameAr = '',
     required this.mobileCode,
     required this.currencyName,
     required this.currencyCode,
@@ -72,6 +75,7 @@ class Country implements CountryDropdownModel{
   factory Country.fromJson(Map<String, dynamic> json) => Country(
     id: json["id"],
     name: json["name"],
+    nameAr: json["name_ar"] ?? json["name"] ?? '',
     mobileCode: json["mobile_code"],
     currencyName: json["currency_name"],
     currencyCode: json["currency_code"],
@@ -81,6 +85,7 @@ class Country implements CountryDropdownModel{
   Map<String, dynamic> toJson() => {
     "id": id,
     "name": name,
+    "name_ar": nameAr,
     "mobile_code": mobileCode,
     "currency_name": currencyName,
     "currency_code": currencyCode,
@@ -88,7 +93,8 @@ class Country implements CountryDropdownModel{
   };
 
   @override
-  String get title => name;
+  String get title =>
+      LocaleService.to.currentLanguageCode == 'ar' && nameAr.isNotEmpty ? nameAr : name;
 }
 
 class ImagePaths {
@@ -146,6 +152,7 @@ class UserInfo {
   String? state;
   String? postalCode;
   String? address;
+  String? gender;
   Kyc kyc;
 
   UserInfo({
@@ -163,6 +170,7 @@ class UserInfo {
     this.state,
     this.postalCode,
     this.address,
+    this.gender,
     required this.kyc,
   });
 
@@ -181,6 +189,7 @@ class UserInfo {
     state: json["state"],
     postalCode: json["postal_code"],
     address: json["address"],
+    gender: json["gender"] ?? '',
     kyc: Kyc.fromJson(json["kyc"]),
   );
 
@@ -199,6 +208,7 @@ class UserInfo {
     "state": state,
     "postal_code": postalCode,
     "address": address,
+    "gender": gender,
     "kyc": kyc.toJson(),
   };
 }

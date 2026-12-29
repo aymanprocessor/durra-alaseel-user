@@ -25,8 +25,8 @@ class IdentificationModel {
     final nationalId = data['national_id'];
     final drivingLicense = data['driving_license'];
     final baseUrl = imagePaths['base_url'];
-    final nationalIdPath = imagePaths['national_id_path_location'];
-    final drivingLicensePath = imagePaths['driving_license_path_location'];
+    final nationalIdPath = imagePaths['national_id_path'] ?? imagePaths['national_id_path_location'];
+    final drivingLicensePath = imagePaths['driving_license_path'] ?? imagePaths['driving_license_path_location'];
     
     return IdentificationModel(
       nationalId: nationalId,
@@ -46,7 +46,7 @@ class IdentificationModel {
         baseUrl!.trim().isNotEmpty) {
       
       // Use nationalIdPath if available, otherwise use default path
-      final pathPrefix = nationalIdPath ?? 'public/frontend/user-national-id';
+      final pathPrefix = nationalIdPath ?? 'storage/frontend/user-national-id';
       return '$baseUrl/$pathPrefix/$nationalId';
     }
     return null;
@@ -60,7 +60,7 @@ class IdentificationModel {
         baseUrl!.trim().isNotEmpty) {
       
       // Use drivingLicensePath if available, otherwise use default path
-      final pathPrefix = drivingLicensePath ?? 'public/frontend/user-driving-license';
+      final pathPrefix = drivingLicensePath ?? 'storage/frontend/user-driving-license';
       return '$baseUrl/$pathPrefix/$drivingLicense';
     }
     return null;

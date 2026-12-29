@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-05-11T21:30:13.329Z
-> Files: 505 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-11-23T02:46:39.818Z
+> Files: 507 tracked | Anatomy hits: 0 | Misses: 0
 
 ## ./
 
@@ -235,6 +235,10 @@
 
 - `server-stopped` (~14 tok)
 - `server.pid` (~2 tok)
+
+## C:/Users/PC/AppData/Local/Temp/claude/d4924857de46d024/87e0aff3-ec44-46f1-b13b-eb57e26879b2/scratchpad/
+
+- `gen_ar.py` (~1340 tok)
 
 ## Docs/
 
@@ -927,7 +931,7 @@
 
 ## lib/views/kyc/widget/
 
-- `document_card.dart` — / Document upload card widget (~2117 tok)
+- `document_card.dart` — Stateless widget: DocumentCard (~1761 tok)
 - `image_picker_bottom_sheet.dart` — / Image picker bottom sheet widget (~556 tok)
 - `verification_status_card.dart` — / Verification status card widget (~1078 tok)
 
@@ -984,3 +988,7 @@
 - `authorize_payment_screen.dart` — Stateless widget: AuthorizeGatewayScreen (~1039 tok)
 - `get_manual_dynamic_input_field.dart` (~379 tok)
 - `payment_manual_field.dart` — Stateless widget: PaymentManualField (~600 tok)
+
+## lib/views/wallet/screen/
+
+- `wallet_screen.dart` — ─── Palette ──────────────────────────────────────────────────────────────── (~7439 tok)
