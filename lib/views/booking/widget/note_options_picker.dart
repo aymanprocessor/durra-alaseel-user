@@ -19,22 +19,35 @@ class NoteOptionsPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          Strings.pickNotesHint.tr,
-          style: CarboTypography.bodyMedium.copyWith(
-            color: CarboColors.textSecondary,
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        splashColor: CarboColors.primary.withValues(alpha: 0.10),
+        highlightColor: CarboColors.primary.withValues(alpha: 0.06),
+        hoverColor: CarboColors.primary.withValues(alpha: 0.05),
+        colorScheme: theme.colorScheme.copyWith(
+          primary: CarboColors.primary,
+          secondary: CarboColors.primary,
+          secondaryContainer: CarboColors.primaryLight,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            Strings.pickNotesHint.tr,
+            style: CarboTypography.bodyMedium.copyWith(
+              color: CarboColors.textSecondary,
+            ),
           ),
-        ),
-        const SizedBox(height: CarboSpacing.x3),
-        Wrap(
-          spacing: CarboSpacing.x2,
-          runSpacing: CarboSpacing.x1,
-          children: options.map(_chip).toList(),
-        ),
-      ],
+          const SizedBox(height: CarboSpacing.x3),
+          Wrap(
+            spacing: CarboSpacing.x2,
+            runSpacing: CarboSpacing.x1,
+            children: options.map(_chip).toList(),
+          ),
+        ],
+      ),
     );
   }
 
@@ -52,6 +65,11 @@ class NoteOptionsPicker extends StatelessWidget {
       checkmarkColor: CarboColors.primary,
       backgroundColor: CarboColors.background,
       selectedColor: CarboColors.primaryLight,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.transparent,
+      selectedShadowColor: Colors.transparent,
+      elevation: 0,
+      pressElevation: 0,
       side: BorderSide(
         color: selected ? CarboColors.primary : CarboColors.border,
       ),

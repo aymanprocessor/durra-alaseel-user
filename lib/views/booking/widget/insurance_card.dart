@@ -15,8 +15,12 @@ class InsuranceCard extends StatelessWidget {
   final double deductible;
   final String currency;
 
-  /// Shared with the booking preview.
+  /// Shared with the booking preview. Always returns a complete sentence
+  /// whether the amount is shown or hidden from the admin panel.
   static String deductibleText(double deductible, String currency) {
+    if (deductible <= 0) {
+      return Strings.insuranceDeductibleNoteNoAmount.tr;
+    }
     final amount = NumberFormat('#,##0.##', 'en').format(deductible);
     // The no-break space keeps the amount and the currency on one line.
     return Strings.insuranceDeductibleNote.trParams({
@@ -62,13 +66,11 @@ class InsuranceCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                if (deductible > 0) ...[
-                  const SizedBox(height: CarboSpacing.x1),
-                  Text(
-                    deductibleText(deductible, currency),
-                    style: CarboTypography.bodyMedium.copyWith(height: 1.6),
-                  ),
-                ],
+                const SizedBox(height: CarboSpacing.x1),
+                Text(
+                  deductibleText(deductible, currency),
+                  style: CarboTypography.bodyMedium.copyWith(height: 1.6),
+                ),
               ],
             ),
           ),

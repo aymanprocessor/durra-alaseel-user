@@ -302,7 +302,9 @@ class AppTranslations extends Translations {
     // Insurance
     'appLComprehensiveInsurance': 'Comprehensive Insurance',
     'appLInsuranceDeductibleNote':
-        'In an accident you pay @amount at most, VAT included. Nothing extra is charged with your booking.',
+        'Deductible per traffic accident: @amount, at fault only, subject to policy terms. Not charged with the booking.',
+    'appLInsuranceDeductibleNoteNoAmount':
+        'Deductible per traffic accident applies at fault only, subject to policy terms. Not charged with the booking.',
 
     // Auth Validation & Errors
     'appLInvalidCredentials': 'Invalid email or password. Please try again.',
@@ -625,7 +627,9 @@ class AppTranslations extends Translations {
     // Insurance
     'appLComprehensiveInsurance': 'تأمين شامل',
     'appLInsuranceDeductibleNote':
-        'أقصى مبلغ تتحمّله عند وقوع حادث هو @amount شامل الضريبة، ولا يُدفع مع الحجز.',
+        'مبلغ التحمّل عن كل حادث مروري: @amount، في حال الخطأ فقط وفق شروط الوثيقة، ولا يُدفع مع الحجز.',
+    'appLInsuranceDeductibleNoteNoAmount':
+        'التحمّل عن كل حادث مروري في حال الخطأ فقط وفق شروط الوثيقة، ولا يُدفع مع الحجز.',
 
     // Auth Validation & Errors
     'appLInvalidCredentials': 'البريد الإلكتروني أو كلمة المرور غير صحيح.',

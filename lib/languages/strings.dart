@@ -302,6 +302,7 @@ class Strings {
   // Insurance
   static const String comprehensiveInsurance = "appLComprehensiveInsurance";
   static const String insuranceDeductibleNote = "appLInsuranceDeductibleNote";
+  static const String insuranceDeductibleNoteNoAmount = "appLInsuranceDeductibleNoteNoAmount";
 
   // Auth Validation & Errors
   static const String invalidCredentials = "appLInvalidCredentials";

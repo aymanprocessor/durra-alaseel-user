@@ -481,8 +481,7 @@ class _PricingCard extends StatelessWidget {
                   value: controller.taxAmountDisplay.value,
                   currency: currency,
                 )),
-                if (insuranceBreakdown?.insuranceType == 'deductible' &&
-                    (insuranceBreakdown?.deductibleInsurance ?? 0) > 0)
+                if (insuranceBreakdown?.insuranceType == 'deductible')
                   _DeductibleInfoRow(
                     amount: insuranceBreakdown!.deductibleInsurance,
                     currency: currency,
