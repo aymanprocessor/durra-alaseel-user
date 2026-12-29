@@ -1,7 +1,7 @@
 class ApiConfig {
-  // static const String mainDomain = "https://dora-rent.com"; // live server
+  static const String mainDomain = "https://dora-rent.com"; // live server
   // Local FlyEnv site (durra-alaseel.test:8001). Phones cannot resolve .test names, so this is the PC's network address.
-  static const String mainDomain = "http://192.168.1.221:8001";
+  // static const String mainDomain = "http://192.168.1.221:8001";
   static const String baseUrl = "$mainDomain/api/v1";
   static const String languageUrl = "$baseUrl/settings/languages";
 
